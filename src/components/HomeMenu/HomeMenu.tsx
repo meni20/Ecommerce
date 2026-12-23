@@ -1,32 +1,43 @@
 import { useState } from 'react'
-import Stack from '@mui/material/Stack'
-import Button from '@mui/material/Button'
-import {MenuButton} from './HomeMenu.styles'
 import Collapse from '@mui/material/Collapse'
+import {MenuButton, MenuButtonRow} from './HomeMenu.styles'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
 
 export default function HomeMenu() {
+  const sizes = ['S', 'M', 'L', 'XL']
     const menuButtons = ['Options', 'Size', 'Color', 'Price']
     const [openMenu, setOpenMenu] = useState<string | null>(null)
   return (
     <>
-    
-      <Stack >
+        <MenuButtonRow>
   {menuButtons.map((name) => (
+    <div key={name}>
     <MenuButton
-      key={name}
       endIcon={<KeyboardArrowDownIcon />}
       aria-expanded={openMenu === name}
       onClick={() => setOpenMenu((current) => current === name ? null : name)}
     >
       {name}
     </MenuButton>
-  ))}
-</Stack>
-      <Collapse in={openMenu !== null} timeout="auto" unmountOnExit>
-        <h2>{openMenu}</h2>
-        {openMenu === 'Size' && <p>Choose a size</p>}
-      </Collapse>
-    </>
+<Collapse in={openMenu !== name} timeout="auto" unmountOnExit>
+          <h2>{name}</h2>
+          {openMenu === 'name' && (
+            <MenuButtonRow>
+                {sizes.map((size)=> (
+                  <MenuButton key={size} >
+                    {size}
+                  </MenuButton>
+                ))}
+            </MenuButtonRow>
+          )}
+        </Collapse>
+    </div>
+  )
+)
+  }
+
+        </MenuButtonRow>
+  
+      </>
   )
 }

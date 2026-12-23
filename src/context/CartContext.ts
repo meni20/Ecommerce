@@ -2,10 +2,8 @@ import { createContext, useContext } from 'react'
 
 export type CartItem = {
   productId: number
-  quantity: number
+  quantity: number 
 }
-
-
 export const CartContext = createContext<{
   items: CartItem[]
   addToCart: (productId: number) => void

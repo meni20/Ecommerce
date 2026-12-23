@@ -6,7 +6,6 @@ export const ProductGrid = styled.div`
   gap: 20px;
 `
 export const HomePageContainer = styled.section`
-background-color: #ddcaaef6;
 padding: 20px;
 min-height: calc(100dvh - 69px);
 `
@@ -16,4 +15,8 @@ grid-template-columns: 25% minmax(0, 1fr);
   gap: 24px;
   @media (max-width: 700px) {
     grid-template-columns: 1fr;}
+`
+export const TypeFilter = styled.ul`
+margin-left: auto;
+ 
 `

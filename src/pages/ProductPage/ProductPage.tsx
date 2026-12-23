@@ -1,19 +1,17 @@
 import NotFoundPage from '../NotFoundPage'
 import {Link, useParams} from 'react-router'
 import products from '../../data/products.json'
+import { useCart } from '../../context/CartContext'
 import type {Product} from './ProductPage.interface'
-import { ProductDetails, ProductInfo } from './ProductPage.styles'
-
-
+import { AddToCartButton, ProductDetails, ProductInfo } from './ProductPage.styles'
 
 export default function ProductPage(){
+    const { addToCart } = useCart()
     const {id} = useParams()
     const product: Product | undefined = products.find((item) => String(item.id) === id)
     if (!product) {
         return <NotFoundPage />
     }
-
-
 
     return (
         <ProductDetails dir="ltr">
@@ -26,15 +24,10 @@ export default function ProductPage(){
 <p>{product.additionalInfo.color}</p>
 <p>{product.description}</p>
 <Link to="/">Back to products</Link>
+<AddToCartButton onClick={() => addToCart(product.id)}>
+    Add to Cart
+</AddToCartButton>
     </ProductInfo>
-
-        </ProductDetails>
-
-
-    
-        
-   
-    
-)
-    
+        </ProductDetails>  
+)    
 }

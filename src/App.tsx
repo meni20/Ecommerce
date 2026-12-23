@@ -1,10 +1,9 @@
-import HomePage from './pages/HomePage/HomePage'
-import CartPage from './pages/CartPage/CartPage'
-import ProductPage from './pages/ProductPage/ProductPage'
 import ShopLayout from './layouts/ShopLayout'
 import NotFoundPage from './pages/NotFoundPage'
-import { BrowserRouter, Route, Routes, useParams } from 'react-router'
-
+import CartPage from './pages/CartPage/CartPage'
+import HomePage from './pages/HomePage/HomePage'
+import ProductPage from './pages/ProductPage/ProductPage'
+import { BrowserRouter, Route, Routes } from 'react-router'
 
 export default function App() {
   return (
@@ -18,6 +17,5 @@ export default function App() {
         </Route>
       </Routes>
     </BrowserRouter>
-
   )
 }
